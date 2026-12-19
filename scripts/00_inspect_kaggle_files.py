@@ -1,4 +1,5 @@
 import os
+
 import pandas as pd
 
 root_dir = r"C:\Users\Guest User\Dak\my-first-git-project\neuro-biometric-lakehouse\raw data"
@@ -11,7 +12,8 @@ for dirpath, _, filenames in os.walk(root_dir):
 
         if f.lower().endswith(".csv"):
             df = pd.read_csv(full_path, nrows=5)
-            total_rows = sum(1 for _ in open(full_path, encoding="utf-8", errors="ignore")) - 1
+            with open(full_path, encoding="utf-8", errors="ignore") as fh:
+                total_rows = sum(1 for _ in fh) - 1
             print(f"  -> CSV | Rows: ~{total_rows} | Cols ({len(df.columns)}): {list(df.columns[:12])}")
         elif f.lower().endswith((".xlsx", ".xls")):
             xl = pd.ExcelFile(full_path)

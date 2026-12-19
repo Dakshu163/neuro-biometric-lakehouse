@@ -1,10 +1,11 @@
 import os
+
 import mne
-from mne.datasets.sleep_physionet.age import fetch_data
 import numpy as np
 import pandas as pd
-from faker import Faker
 import snowflake.connector
+from faker import Faker
+from mne.datasets.sleep_physionet.age import fetch_data
 from snowflake.connector.pandas_tools import write_pandas
 
 fake = Faker("nl_NL")
@@ -117,7 +118,7 @@ def load_to_snowflake(df: pd.DataFrame):
         database="NEURO_CAPSTONE_DB",
         schema="BRONZE",
     )
-    success, nchunks, nrows, _ = write_pandas(conn, df, "RAW_EEG_EPOCHS", auto_create_table=False)
+    _success, nchunks, nrows, _ = write_pandas(conn, df, "RAW_EEG_EPOCHS", auto_create_table=False)
     print(f"SUCCESS: Loaded {nrows:,} rows into NEURO_CAPSTONE_DB.BRONZE.RAW_EEG_EPOCHS (chunks={nchunks})")
     conn.close()
 
