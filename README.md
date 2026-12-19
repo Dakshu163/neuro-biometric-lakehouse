@@ -2,6 +2,8 @@
 
 An end-to-end clinical data engineering pipeline that ingests overnight polysomnography (EEG) recordings, enforces HIPAA/GDPR-grade PII governance, isolates sensor artifacts into a quarantine layer, and serves privacy-masked sleep architecture analytics.
 
+- 🖥️ **[Launch Interactive Project Showcase →](https://sites.google.com/view/neuro-biometriceeglakehouseint/full-page-embed)**
+
 ## 🏗️ Architecture & Tech Stack
 * **Data Warehouse:** Snowflake (`BRONZE`, `SILVER`, `GOLD` Medallion Architecture)
 * **Ingestion:** Python (`mne`, `faker`, `snowflake-connector-python`) — 32,824 30-second EEG epochs across 12 subjects
